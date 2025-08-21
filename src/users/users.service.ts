@@ -27,4 +27,13 @@ export class UsersService {
     findById(id: number) {
         return this.repo.findOne({where: {id}});
     }
+
+    async validatePassword(username: string, password: string): Promise<User | null> {
+        return this.findUsername(username).then(user => {
+            if (user && bcrypt.compareSync(password, user.password)) {
+                return user;
+            }
+            return null;
+        });
+    }
 }
