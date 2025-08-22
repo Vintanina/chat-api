@@ -71,8 +71,10 @@ src
 🛠 Setup & Run
 1. Clone the repository
 
-git clone <your-repo-url>
-cd <your-project-folder>
+
+git clone https://github.com/Vintanina/chat-api.git
+
+cd chat-api
 
 2. Create .env file
 
