@@ -1,3 +1,5 @@
+import { Message } from "src/chat/entities/message.entity";
+import { Room } from "src/chat/entities/room.entity";
 import { Column, CreateDateColumn, Entity, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
