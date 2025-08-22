@@ -16,6 +16,7 @@ import { ChatModule } from './chat/chat.module';
         url: config.get<string>('DATABASE_URL'),
         synchronize: true,
         logging: false,
+        autoLoadEntities: true
       }),
     }),
     AuthModule,

@@ -1,4 +1,4 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from 'src/users/users.service';
 
@@ -11,7 +11,7 @@ export class AuthService {
         if (user) {
             return user;
         }
-        throw new ConflictException('Invalid credentials');
+        throw new UnauthorizedException('Invalid credentials');
     }
 
     signToken(user: {id: number; username: string}) {

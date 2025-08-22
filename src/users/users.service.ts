@@ -3,10 +3,11 @@ import { Repository } from 'typeorm';
 import { User } from './entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
 import * as bcrypt from 'bcrypt';
+import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class UsersService {
-    constructor(private repo: Repository<User>) {}
+    constructor(@InjectRepository(User) private repo: Repository<User>) {}
 
     async create(dto: CreateUserDto) {
         const exists = await this.repo.findOne({where: [{username: dto.username}, { email: dto.email }]});
